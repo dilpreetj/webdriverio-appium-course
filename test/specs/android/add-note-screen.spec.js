@@ -1,4 +1,4 @@
-const AddNoteScreen = require("../../screenobjects/android/add-note.screen");
+import AddNoteScreen from '../../screenobjects/android/add-note.screen.js';
 
 describe('Add Notes', () => {
   it('Skip tutorial', async () => {
@@ -11,17 +11,9 @@ describe('Add Notes', () => {
     await AddNoteScreen.addNoteTxt.click();
     await AddNoteScreen.textOption.click();
     await expect(AddNoteScreen.textEditing).toBeDisplayed();
-
-    // add note title
-    await AddNoteScreen.noteHeading.addValue("Fav Anime List");
-
-    // add note body
+    await AddNoteScreen.noteHeading.addValue("Anime List");
     await AddNoteScreen.noteBody.addValue("Naruto\nOnePiece\nAOT");
-
-    // save the changes
     await AddNoteScreen.saveNote();
-
-    // assertion
     await expect(AddNoteScreen.editBtn).toBeDisplayed();
     await expect(AddNoteScreen.viewNote).toHaveText("Naruto\nOnePiece\nAOT");
   });
