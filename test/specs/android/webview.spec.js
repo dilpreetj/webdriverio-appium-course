@@ -14,15 +14,18 @@ describe('Web Browser Access', () => {
     // click on the fb link
     await $('//*[@text="Like us on Facebook"]').click()
 
-    // get all the contexts
-    await driver.getContexts()
+    // wait until the browser context is available
+    await driver.waitUntil(async () => {
+      const contexts = await driver.getContexts();
+      return contexts.length > 1;
+    }, { timeout: 30000, timeoutMsg: 'Timed out waiting for the browser context' });
 
     // switch to webview chrome context
     await driver.switchContext('WEBVIEW_chrome')
 
-    // assert the cover image is displayed
-    const coverImg = await $('.img.coverPhoto');
-    await expect(coverImg).toBeDisplayed()
+    // assert the profile image is displayed
+    const profileImg = await $('img[alt="Profile photo of ColorNote"]');
+    await expect(profileImg).toBeDisplayed()
 
     // switch back to app
     await driver.switchContext('NATIVE_APP')
