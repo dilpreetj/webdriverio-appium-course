@@ -16,7 +16,7 @@ describe('iOS Webview', () => {
 
     // assertion
     const subtitleTxt = await $('.hero__subtitle');
-    await expect(subtitleTxt).toHaveTextContaining('automation');
+    await expect(subtitleTxt).toHaveText(expect.stringContaining('automation'));
 
     // switch back to the native app
     await driver.switchContext('NATIVE_APP');
