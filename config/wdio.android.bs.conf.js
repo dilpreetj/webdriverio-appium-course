@@ -1,41 +1,24 @@
-require('dotenv').config()
-const { config } = require('./wdio.shared.conf');
+import { config } from './wdio.shared.conf.js';
 
-//
-// ============
-// BrowserStack Credentials
-// ============
-config.user = process.env.BROWSERSTACK_USER;
-config.key = process.env.BROWSERSTACK_KEY;
+config.user = process.env.BROWSERSTACK_USERNAME;
+config.key = process.env.BROWSERSTACK_ACCESS_KEY;
 
-//
-// ============
-// Specs
-// ============
-config.specs = [
-  './test/specs/android/add-note-screen*.js'
-];
+config.specs = ['../test/specs/android/add-note-screen*.js'];
 
-//
-// ============
-// Capabilities
-// ============
-config.capabilities = [
-  {
-    platformName: "Android",
-    "appium:platformVersion": "10.0",
-    "appium:deviceName": "Google Pixel 3",
-    "appium:automationName": "UIAutomator2",
-    "appium:app": "bs://1e802325b2d0f5fb873e1f2dff1f44a2512746db",
-    "appium:autoGrantPermissions": true
-  }
-]
+config.capabilities = [{
+    platformName: 'Android',
+    'appium:automationName': 'UiAutomator2',
+    'appium:deviceName': 'Samsung Galaxy S24',
+    'appium:platformVersion': '14.0',
+    'appium:autoGrantPermissions': true,
+    'appium:app': 'bs://2ae82ecbc8f7939ea51994a3e11d3e4687173892',
+    'bstack:options': {
+        projectName: 'Mobile course',
+        buildName: 'Android BrowserStack',
+        debug: true,
+    },
+}];
 
-//
-// Test runner services
-// Services take over a specific job you don't want to take care of. They enhance
-// your test setup with almost no effort. Unlike plugins, they don't add new
-// commands. Instead, they hook themselves up into the test process.
 config.services = ['browserstack'];
 
-exports.config = config;
+export { config };
