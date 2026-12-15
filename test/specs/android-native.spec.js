@@ -1,7 +1,10 @@
 describe('Android Native Feature Tests', () => {
   it('Access an Activity directly', async () => {
     // access activity
-    await driver.startActivity("io.appium.android.apis", "io.appium.android.apis.app.AlertDialogSamples");
+    await driver.startActivity({
+      appPackage: 'io.appium.android.apis',
+      appActivity: '.app.AlertDialogSamples'
+    });
 
     // pause 3s
     await driver.pause(3000);
@@ -12,7 +15,10 @@ describe('Android Native Feature Tests', () => {
 
   it('Working with Dialog Boxes', async () => {
     // access activity
-    await driver.startActivity("io.appium.android.apis", "io.appium.android.apis.app.AlertDialogSamples");
+    await driver.startActivity({
+      appPackage: 'io.appium.android.apis',
+      appActivity: '.app.AlertDialogSamples'
+    });
 
     // click on first dialog
     await $('//*[@resource-id="io.appium.android.apis:id/two_buttons"]')
@@ -25,6 +31,7 @@ describe('Android Native Feature Tests', () => {
     // await driver.dismissAlert();
 
     // get alert text
+    await $('//*[@resource-id="android:id/alertTitle"]').waitForDisplayed();
     console.log('ALERT TEXT -->', await driver.getAlertText());
 
     // click on the OK button
@@ -51,10 +58,10 @@ describe('Android Native Feature Tests', () => {
   });
 
   it("Horizontal Scrolling", async () => {
-    await driver.startActivity(
-      "io.appium.android.apis",
-      "io.appium.android.apis.view.Gallery1"
-    );
+    await driver.startActivity({
+      appPackage: 'io.appium.android.apis',
+      appActivity: '.view.Gallery1'
+    });
 
     // Horizontal scrolling
     await $('android=new UiScrollable(new UiSelector().scrollable(true)).setAsHorizontalList().scrollForward()');
@@ -65,10 +72,10 @@ describe('Android Native Feature Tests', () => {
 
   it('Working with a date picker', async () => {
     // access the date picker
-    await driver.startActivity(
-      "io.appium.android.apis",
-      "io.appium.android.apis.view.DateWidgets1"
-    )
+    await driver.startActivity({
+      appPackage: 'io.appium.android.apis',
+      appActivity: '.view.DateWidgets1'
+    })
 
     // get current date
     const date = await $('//*[@resource-id="io.appium.android.apis:id/dateDisplay"]');
