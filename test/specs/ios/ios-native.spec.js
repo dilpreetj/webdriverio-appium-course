@@ -26,13 +26,13 @@ describe('iOS Native Features', () => {
     const redPicker = await $('~Red color component value');
     const bluePicker = await $('~Blue color component value');
 
-    await driver.execute('mobile: scroll', { element: redPicker.elementId, direction: "down" });
-    await driver.execute('mobile: scroll', { element: bluePicker.elementId, direction: "up" });
+    await driver.execute('mobile: scroll', { elementId: redPicker.elementId, direction: "down" });
+    await driver.execute('mobile: scroll', { elementId: bluePicker.elementId, direction: "up" });
 
     await driver.pause(2000);
   });
 
-  it.only('Working with Picker view', async () => {
+  it('Working with Picker view', async () => {
     await $('~Picker View').click();
 
     const redPicker = await $('~Red color component value');
