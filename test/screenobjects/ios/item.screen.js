@@ -1,6 +1,6 @@
 class ItemScreen {
   get createItem() {
-    return $("//*[@name='Create item']");
+    return $$("//*[@name='Create item']")[0];
   }
   get title() {
     return $('//*[@value="Title"]');
