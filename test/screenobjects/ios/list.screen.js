@@ -1,6 +1,6 @@
 class ListScreen {
   get createListBtn() {
-    return $('//*[@name="Create list"]');
+    return $$('//*[@name="Create list"]')[0];
   }
 
   get listNameInput() {

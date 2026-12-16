@@ -1,6 +1,20 @@
-const AddNoteScreen = require("./add-note.screen");
+import AddNoteScreen from './add-note.screen.js';
 
 class EditNoteScreen {
+  async skipTutorial() {
+    await AddNoteScreen.skipBtn.click();
+    await expect(AddNoteScreen.addNoteTxt).toBeDisplayed();
+  }
+  async addAndSaveNote(noteHeading, noteBody) {
+    await AddNoteScreen.addNoteTxt.click();
+    await AddNoteScreen.textOption.click();
+    await expect(AddNoteScreen.textEditing).toBeDisplayed();
+    await AddNoteScreen.noteHeading.addValue(noteHeading);
+    await AddNoteScreen.noteBody.addValue(noteBody);
+    await AddNoteScreen.saveNote();
+    await expect(AddNoteScreen.editBtn).toBeDisplayed();
+    await expect(AddNoteScreen.viewNote).toHaveText(noteBody);
+  }
   get firstNote() {
     return $('//*[@resource-id="com.socialnmobile.dictapps.notepad.color.note:id/title"]');
   }
@@ -16,31 +30,6 @@ class EditNoteScreen {
   get trashCanItem() {
     return $('//*[@text="Trash Can"]');
   }
-
-  async skipTutorial() {
-    await AddNoteScreen.skipBtn.click();
-
-    await expect(AddNoteScreen.addNoteTxt).toBeDisplayed();
-  }
-
-  async addAndSaveNote(noteHeading, noteBody) {
-    await AddNoteScreen.addNoteTxt.click();
-    await AddNoteScreen.textOption.click();
-    await expect(AddNoteScreen.textEditing).toBeDisplayed();
-
-    // add note title
-    await AddNoteScreen.noteHeading.addValue(noteHeading);
-
-    // add note body
-    await AddNoteScreen.noteBody.addValue(noteBody);
-
-    // save the changes
-    await AddNoteScreen.saveNote();
-
-    // assertion
-    await expect(AddNoteScreen.editBtn).toBeDisplayed();
-    await expect(AddNoteScreen.viewNote).toHaveText(noteBody);
-  }
 }
 
-module.exports = new EditNoteScreen();
+export default new EditNoteScreen();
