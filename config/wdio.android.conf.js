@@ -1,34 +1,14 @@
-const path = require('path');
-const { config } = require('./wdio.shared.conf');
+import path from 'path';
+import { config } from './wdio.shared.conf.js';
 
-// ====================
-// Runner Configuration
-// ====================
-//
 config.port = 4723;
+config.specs = ['../test/specs/android/add-note-screen*.js'];
+config.capabilities = [{
+    platformName: 'Android',
+    'appium:deviceName': 'Pixel 7',
+    'appium:automationName': 'UiAutomator2',
+    'appium:autoGrantPermissions': true,
+    'appium:app': path.join(process.cwd(), 'app/android/ColorNote Notepad.apk'),
+}];
 
-//
-// ============
-// Specs
-// ============
-config.specs = [
-  './test/specs/android/add-note-screen*.js'
-];
-
-//
-// ============
-// Capabilities
-// ============
-config.capabilities = [
-  {
-    platformName: "Android",
-    "appium:platformVersion": "11.0",
-    "appium:deviceName": "Pixel 3",
-    "appium:automationName": "UIAutomator2",
-    "appium:app": path.join(process.cwd(), "./app/android/ColorNote Notepad.apk"),
-    "appium:autoGrantPermissions": true
-  }
-
-]
-
-exports.config = config;
+export { config };
