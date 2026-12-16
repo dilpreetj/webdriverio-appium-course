@@ -12,11 +12,16 @@ describe('Android Elements Tests', () => {
   })
 
   it('Find element by class name', async () => {
-    // find element by class name
-    const className = await $('android.widget.TextView');
-
-    // Assertion
-    await expect(className).toHaveText("API Demos");
+    const className = await $$('android.widget.TextView')[0];
+    console.log(await className.getText());
+    await expect(className).toHaveText('API Demos');
+    const allTexts = await $$('android.widget.TextView');
+    console.log(allTexts.length);
+    await expect(allTexts).toBeElementsArrayOfSize(13);
+    for (const item of allTexts) {
+      console.log(await item.getText());
+    }
+    await expect($('~Animation')).toBeDisplayed();
   });
 
   xit('Find elements by Xpath', async () => {
